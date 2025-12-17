@@ -9,7 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@crayonai/react-ui": "^0.9.8",
+    "@thesysai/genui-sdk": "^0.7.11",
     "next": "16.0.10",
+    "openai": "^6.14.0",
     "react": "19.2.1",
     "react-dom": "19.2.1"
   },

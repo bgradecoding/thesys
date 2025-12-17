@@ -1,8 +1,43 @@
 @import "tailwindcss";
 
+/* ========== Design Tokens ========== */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Primary Color Palette */
+  --primary-50: #eef2ff;
+  --primary-100: #e0e7ff;
+  --primary-200: #c7d2fe;
+  --primary-300: #a5b4fc;
+  --primary-400: #818cf8;
+  --primary-500: #6366f1;
+  --primary-600: #4f46e5;
+  --primary-700: #4338ca;
+
+  /* Accent Colors */
+  --accent-teal: #14b8a6;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --accent-emerald: #10b981;
+
+  /* Neutral Colors */
+  --neutral-50: #fafafa;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #e5e5e5;
+  --neutral-300: #d4d4d4;
+  --neutral-700: #404040;
+  --neutral-800: #262626;
+  --neutral-900: #171717;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Animation Timing */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @theme inline {
@@ -16,11 +51,285 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --neutral-50: #171717;
+    --neutral-100: #262626;
+    --neutral-200: #404040;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
   }
+}
+
+/* ========== Animations ========== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+#chat-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== GenUI Component Animations ========== */
+
+/* Message bubbles - fade in from bottom */
+[data-genui-message],
+[class*="message-bubble"],
+[class*="MessageBubble"],
+[class*="chat-message"] {
+  animation: fadeInUp 0.4s var(--ease-out-expo) both;
+}
+
+/* Cards and containers - scale in */
+[data-genui-card],
+[class*="genui-card"],
+[class*="Card"],
+[class*="card-container"] {
+  animation: fadeInScale 0.35s var(--ease-spring) both;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--neutral-200);
+  background: var(--neutral-50);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+[data-genui-card]:hover,
+[class*="genui-card"]:hover,
+[class*="Card"]:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Buttons - enhanced styling */
+[data-genui-button],
+[class*="genui-button"],
+button[class*="action"],
+[class*="ActionButton"] {
+  animation: fadeInScale 0.3s var(--ease-spring) both;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+[data-genui-button]:hover,
+[class*="genui-button"]:hover,
+button[class*="action"]:hover {
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+[data-genui-button]:active,
+[class*="genui-button"]:active {
+  transform: translateY(0);
+}
+
+/* Secondary/outline buttons */
+[data-genui-button-secondary],
+[class*="button-secondary"],
+[class*="btn-outline"] {
+  background: transparent;
+  border: 1.5px solid var(--primary-400);
+  color: var(--primary-600);
+}
+
+[data-genui-button-secondary]:hover,
+[class*="button-secondary"]:hover {
+  background: var(--primary-50);
+  border-color: var(--primary-500);
+}
+
+/* Lists and list items - staggered animation */
+[data-genui-list] > *,
+[class*="genui-list"] > *,
+ul[class*="list"] > li,
+[class*="ListItem"] {
+  animation: slideInRight 0.35s var(--ease-out-expo) both;
+}
+
+[data-genui-list] > *:nth-child(1) { animation-delay: 0.05s; }
+[data-genui-list] > *:nth-child(2) { animation-delay: 0.1s; }
+[data-genui-list] > *:nth-child(3) { animation-delay: 0.15s; }
+[data-genui-list] > *:nth-child(4) { animation-delay: 0.2s; }
+[data-genui-list] > *:nth-child(5) { animation-delay: 0.25s; }
+
+/* Tables - clean styling */
+[data-genui-table],
+[class*="genui-table"],
+table {
+  animation: fadeInUp 0.4s var(--ease-out-expo) both;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+[data-genui-table] th,
+[class*="genui-table"] th,
+table th {
+  background: var(--primary-50);
+  color: var(--primary-700);
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid var(--primary-200);
+}
+
+[data-genui-table] td,
+[class*="genui-table"] td,
+table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--neutral-200);
+  transition: background 0.15s ease;
+}
+
+[data-genui-table] tr:hover td,
+table tr:hover td {
+  background: var(--neutral-100);
+}
+
+/* Input fields */
+[data-genui-input],
+[class*="genui-input"],
+input[type="text"],
+input[type="email"],
+textarea {
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 8px;
+  padding: 10px 14px;
+  transition: all 0.2s ease;
+  background: var(--background);
+}
+
+[data-genui-input]:focus,
+[class*="genui-input"]:focus,
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-400);
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+/* Tags/Chips */
+[data-genui-tag],
+[class*="genui-tag"],
+[class*="chip"],
+[class*="Chip"] {
+  animation: fadeInScale 0.25s var(--ease-spring) both;
+  background: var(--primary-100);
+  color: var(--primary-700);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+/* Loading states */
+[data-genui-loading],
+[class*="loading"],
+[class*="skeleton"] {
+  background: linear-gradient(90deg, var(--neutral-200) 25%, var(--neutral-100) 50%, var(--neutral-200) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Success/Error/Warning states */
+[data-genui-success],
+[class*="success"] {
+  color: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+}
+
+[data-genui-error],
+[class*="error"] {
+  color: var(--accent-rose);
+  border-color: var(--accent-rose);
+}
+
+[data-genui-warning],
+[class*="warning"] {
+  color: var(--accent-amber);
+  border-color: var(--accent-amber);
+}
+
+/* Progress bars */
+[data-genui-progress],
+[class*="progress-bar"] {
+  background: var(--neutral-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+[data-genui-progress] > *,
+[class*="progress-bar"] > * {
+  background: linear-gradient(90deg, var(--primary-500), var(--accent-teal));
+  transition: width 0.5s var(--ease-out-expo);
 }
