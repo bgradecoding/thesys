@@ -333,3 +333,326 @@ textarea:focus {
   background: linear-gradient(90deg, var(--primary-500), var(--accent-teal));
   transition: width 0.5s var(--ease-out-expo);
 }
+
+/* ========== Interactive Form Components ========== */
+
+/* Select/Dropdown */
+[data-genui-select],
+[class*="genui-select"],
+select,
+[class*="Select"],
+[class*="dropdown"] {
+  animation: fadeInScale 0.3s var(--ease-spring) both;
+  appearance: none;
+  background: var(--background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236366f1' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 8px;
+  padding: 10px 36px 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 150px;
+}
+
+[data-genui-select]:hover,
+select:hover {
+  border-color: var(--primary-400);
+}
+
+[data-genui-select]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+/* Checkbox */
+[data-genui-checkbox],
+[class*="genui-checkbox"],
+input[type="checkbox"],
+[class*="Checkbox"] {
+  animation: fadeInScale 0.25s var(--ease-spring) both;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--neutral-300);
+  border-radius: 5px;
+  background: var(--background);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--primary-400);
+}
+
+input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  border-color: var(--primary-500);
+}
+
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+input[type="checkbox"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+/* Radio Button */
+[data-genui-radio],
+[class*="genui-radio"],
+input[type="radio"],
+[class*="Radio"] {
+  animation: fadeInScale 0.25s var(--ease-spring) both;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--neutral-300);
+  border-radius: 50%;
+  background: var(--background);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+input[type="radio"]:hover {
+  border-color: var(--primary-400);
+}
+
+input[type="radio"]:checked {
+  border-color: var(--primary-500);
+}
+
+input[type="radio"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  border-radius: 50%;
+}
+
+input[type="radio"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+/* Toggle/Switch */
+[data-genui-toggle],
+[class*="genui-toggle"],
+[class*="Toggle"],
+[class*="switch"] {
+  animation: fadeInScale 0.25s var(--ease-spring) both;
+  position: relative;
+  width: 48px;
+  height: 26px;
+  background: var(--neutral-300);
+  border-radius: 13px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+[data-genui-toggle][data-checked="true"],
+[class*="toggle"][data-checked="true"],
+[class*="Toggle"].active {
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+}
+
+/* Star Rating */
+[data-genui-rating],
+[class*="genui-rating"],
+[class*="Rating"],
+[class*="star-rating"] {
+  animation: fadeInUp 0.35s var(--ease-spring) both;
+  display: inline-flex;
+  gap: 4px;
+}
+
+[data-genui-rating] [class*="star"],
+[class*="Rating"] [class*="star"],
+[class*="star-rating"] span {
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+  color: var(--neutral-300);
+}
+
+[data-genui-rating] [class*="star"]:hover,
+[class*="Rating"] [class*="star"]:hover {
+  transform: scale(1.2);
+}
+
+[data-genui-rating] [class*="star"].active,
+[class*="Rating"] [class*="star"].active,
+[class*="star-rating"] span.active {
+  color: var(--accent-amber);
+}
+
+/* Date Picker */
+[data-genui-datepicker],
+[class*="genui-datepicker"],
+input[type="date"],
+[class*="DatePicker"] {
+  animation: fadeInScale 0.3s var(--ease-spring) both;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  background: var(--background);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+input[type="date"]:hover {
+  border-color: var(--primary-400);
+}
+
+input[type="date"]:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+/* Number Stepper */
+[data-genui-stepper],
+[class*="genui-stepper"],
+[class*="Stepper"],
+[class*="number-input"] {
+  animation: fadeInScale 0.3s var(--ease-spring) both;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+[data-genui-stepper] button,
+[class*="Stepper"] button {
+  background: var(--neutral-100);
+  border: none;
+  padding: 8px 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  color: var(--primary-600);
+}
+
+[data-genui-stepper] button:hover,
+[class*="Stepper"] button:hover {
+  background: var(--primary-100);
+}
+
+[data-genui-stepper] input,
+[class*="Stepper"] input {
+  width: 60px;
+  text-align: center;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Text Area */
+[data-genui-textarea],
+[class*="genui-textarea"],
+textarea,
+[class*="TextArea"] {
+  animation: fadeInUp 0.3s var(--ease-spring) both;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 100px;
+  transition: all 0.2s ease;
+  background: var(--background);
+}
+
+textarea:hover {
+  border-color: var(--primary-400);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+/* Form Group/Field Container */
+[data-genui-field],
+[class*="genui-field"],
+[class*="FormField"],
+[class*="form-group"] {
+  animation: fadeInUp 0.35s var(--ease-out-expo) both;
+  margin-bottom: 16px;
+}
+
+[data-genui-field] label,
+[class*="FormField"] label,
+[class*="form-group"] label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-700);
+  margin-bottom: 6px;
+}
+
+/* Crayon UI specific overrides */
+.crayon-card {
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-md) !important;
+  border: 1px solid var(--neutral-200) !important;
+  overflow: hidden;
+  transition: all 0.25s var(--ease-spring);
+}
+
+.crayon-card:hover {
+  box-shadow: var(--shadow-lg) !important;
+  transform: translateY(-3px);
+}
+
+.crayon-button {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.crayon-input {
+  border-radius: 8px !important;
+}
+
+/* Form container styling */
+[class*="form-container"],
+[class*="FormContainer"],
+form {
+  animation: fadeInUp 0.4s var(--ease-out-expo) both;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 640px) {
+  [data-genui-stepper] button,
+  [class*="Stepper"] button {
+    padding: 10px 16px;
+  }
+}
